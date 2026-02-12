@@ -1,0 +1,374 @@
+/* 🔹 Reset general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, #f5f7fa 0%, #e4ebf0 100%);
+  color: #333;
+  line-height: 1.6;
+  transition: background 0.4s ease;
+}
+
+/* -------------------------------
+   🩵 NAVBAR Azul Marino Elegante
+---------------------------------*/
+header {
+ background: linear-gradient(90deg, #0071e3, #409cff); /* Azul marino más sobrio */
+ /* Azul marino profundo */
+  color: #ffffff;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  animation: fadeDown 0.8s ease forwards;
+  transition: background 0.3s ease;
+}
+
+/* 🔹 Logo */
+.logo img {
+  height: 45px;
+  margin-right: 12px;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+/* 🔹 Links del nav */
+.nav-links ul {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+}
+
+/* ✨ Enlaces con efecto Apple + subrayado animado */
+.nav-links ul li a {
+  position: relative;
+  color: #d6e6ff; /* azul claro elegante */
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-links ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #007bff, #00bfff);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-links ul li a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(173, 216, 255, 0.8); /* efecto de brillo sutil */
+  transform: translateY(-1px);
+}
+
+.nav-links ul li a:hover::after {
+  width: 100%;
+}
+
+/* 🔹 Carrito */
+.carrito {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.carrito a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+
+.carrito a:hover {
+  color: #00bfff;
+  transform: translateY(-2px);
+  text-shadow: 0 0 8px rgba(0, 191, 255, 0.7);
+}
+
+/* 🛒 Icono carrito animado */
+.carrito img {
+  height: 28px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.carrito img:hover {
+  transform: scale(1.1) rotate(-3deg);
+  filter: brightness(1.15);
+}
+
+/* 🔴 Badge animado */
+.carrito .badge {
+  animation: pulsoCarrito 1.8s infinite ease-in-out;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+}
+
+@keyframes pulsoCarrito {
+  0%, 100% {
+    transform: translate(-40%, -30%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-40%, -30%) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* 🔹 Menú responsive */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: none;
+    background: #001f3f; /* mismo azul marino */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 8px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeDown 0.4s ease;
+  }
+
+  .nav-links.open {
+    display: block;
+  }
+
+  .nav-links ul {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+    align-items: center;
+  }
+
+  .nav-links ul li a {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* -------------------------------
+   🩶 Main y Cards
+---------------------------------*/
+main {
+  flex: 1;
+  padding: 20px;
+  margin: 0;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.intro img {
+  max-width: 200px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 15px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.intro img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.intro h2 {
+  font-size: 1.8rem;
+  color: #003366;
+  font-weight: 700;
+}
+
+.intro p {
+  color: #555;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+/* 🔹 Card estilo Apple */
+.card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.9);
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  animation: fadeUp 0.7s ease forwards;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.card-body {
+  flex-grow: 1;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 0.75rem;
+  transition: color 0.3s ease;
+}
+
+.card:hover .card-title {
+  color: #001c39;
+}
+
+/* 🔹 Botones */
+.btn, .btn-carrito, .btn-ver {
+  border-radius: 12px !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont;
+}
+
+.btn-primary, .btn-carrito {
+  background: linear-gradient(90deg, #0071e3, #409cff);
+  border: none;
+}
+
+.btn-primary:hover, .btn-carrito:hover {
+  background: linear-gradient(90deg, #005bb5, #268dfc);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 113, 227, 0.2);
+}
+
+.btn-ver {
+  background: white;
+  color: #007bff;
+  border: 2px solid #007bff;
+}
+
+.btn-ver:hover {
+  background: #007bff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* 🔹 Footer */
+footer {
+  background: rgba(255, 255, 255, 0.8);
+  color: #555;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 40px;
+}
+
+/* -------------------------------
+   ✨ Animaciones Globales
+---------------------------------*/
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🔹 Responsive */
+@media (max-width: 768px) {
+  .intro img {
+    max-width: 150px;
+    margin-bottom: 10px;
+  }
+  .intro h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Hover suave para todas las cards de productos */
+.productos .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.productos .card:hover {
+  transform: translateY(-8px); /* Eleva la card ligeramente */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Sombra más intensa */
+}
+
+/* Animación “pop” del carrito */
+.animar-carrito {
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
